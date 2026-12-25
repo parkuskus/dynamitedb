@@ -2,7 +2,7 @@
 
 ## Overview
 
-A relational mini-DBMS built in Java for **IF3140 Database Systems**. DynamiteDB separates the system into five decoupled core components—Query Processor (QP), Query Optimizer (QO), Storage Manager (SM), Concurrency Control Manager (CCM), and Failure Recovery Manager (FRM)—communicating exclusively through shared interfaces in `contracts`. This repository contains the multi-module Gradle project, shared contract definitions, component implementations, application composition (`app`), integration tests, and collaboration tooling.
+A relational mini-DBMS built in Java for **IF3140 Database Systems**. DynamiteDB separates the system into five decoupled core components: Query Processor (QP), Query Optimizer (QO), Storage Manager (SM), Concurrency Control Manager (CCM), and Failure Recovery Manager (FRM), communicating exclusively through shared interfaces in `contracts`. This repository contains the multi-module Gradle project, shared contract definitions, component implementations, application composition (`app`), integration tests, and collaboration tooling.
 
 ## Features
 
@@ -18,11 +18,11 @@ A relational mini-DBMS built in Java for **IF3140 Database Systems**. DynamiteDB
 
 ```text
 contracts/              Shared cross-component interfaces, models, errors, and test reports
-query-processor/        Query Processor (QP) — session, server/CLI, operators, writes
-query-optimizer/        Query Optimizer (QO) — lexer, parser, binder, rewrites, cost estimator
-storage-manager/        Storage Manager (SM) — buffer pool, disk, heap, serializer, catalog, indexes
-concurrency-manager/    Concurrency Control Manager (CCM) — transactions, Strict 2PL, timestamp, deadlock
-recovery-manager/       Failure Recovery Manager (FRM) — WAL, undo, checkpoint, crash & historical recovery
+query-processor/        Query Processor (QP): session, server/CLI, operators, writes
+query-optimizer/        Query Optimizer (QO): lexer, parser, binder, rewrites, cost estimator
+storage-manager/        Storage Manager (SM): buffer pool, disk, heap, serializer, catalog, indexes
+concurrency-manager/    Concurrency Control Manager (CCM): transactions, Strict 2PL, timestamp, deadlock
+recovery-manager/       Failure Recovery Manager (FRM): WAL, undo, checkpoint, crash & historical recovery
 app/                    Application composition, CLI, and TCP server entry points
 integration-tests/      Structural checks through shared contracts and app wiring
 docs/                   Local architecture and contract workflow references
@@ -90,7 +90,7 @@ Java code uses Google Java Format and treats compiler warnings as errors.
 
 Component and individual responsibilities below follow the *Final Architecture DynamiteDB* specification.
 
-### Group 1 — Failure Recovery Manager (FRM)
+### Group 1 - Failure Recovery Manager (FRM)
 
 | Student ID | Name | Role | Responsibility |
 | ---: | --- | :---: | --- |
@@ -103,7 +103,7 @@ Component and individual responsibilities below follow the *Final Architecture D
 
 *\*Legacy FR6 is retained as a supporting contributor role for crash recovery (FR-07).*
 
-### Group 2 — Query Processor (QP)
+### Group 2 - Query Processor (QP)
 
 | Student ID | Name | Role | Responsibility |
 | ---: | --- | :---: | --- |
@@ -113,7 +113,7 @@ Component and individual responsibilities below follow the *Final Architecture D
 | 13524022 | Ishak Palentino Napitupulu | QP1 | Request/session boundary and server/CLI (QP-01, QP-02, QP-14) |
 | 13524124 | Zahran Alvan Putra Winarko | QP5 | Writes, transaction coordination, and index operations (QP-10–QP-13) |
 
-### Group 3 — Storage Manager (SM)
+### Group 3 - Storage Manager (SM)
 
 | Student ID | Name | Role | Responsibility |
 | ---: | --- | :---: | --- |
@@ -123,7 +123,7 @@ Component and individual responsibilities below follow the *Final Architecture D
 | 13524052 | Raynard Fausta | SM2 | Buffer pool, disk manager, and page (SM-01, SM-12–SM-13) |
 | 13524010 | Audric Y. M. Simatupang | SM4 | Catalog, statistics, initial database, and `StorageCatalogAdapter` (SM-08–SM-09, SM-14) |
 
-### Group 4 — Query Optimizer (QO)
+### Group 4 - Query Optimizer (QO)
 
 | Student ID | Name | Role | Responsibility |
 | ---: | --- | :---: | --- |
@@ -133,7 +133,7 @@ Component and individual responsibilities below follow the *Final Architecture D
 | 13524001 | Samuelson D. Tanuraharja | QO4 | Selection/projection pushdown rewrites (QO-09–QO-10) |
 | 13524130 | Faris Wirakusuma Triawan | QO5 | Join rewrites, enumeration, and access-path selection (QO-11–QO-14) |
 
-### Group 5 — Concurrency Control Manager (CCM)
+### Group 5 - Concurrency Control Manager (CCM)
 
 | Student ID | Name | Role | Responsibility |
 | ---: | --- | :---: | --- |
