@@ -1,4 +1,6 @@
-# IF3140 DynamiteDB
+# DynamiteDB
+
+![DynamiteDB Interactive CLI & Server](docs/images/dynamitedb-cli.png)
 
 ## Overview
 
@@ -31,6 +33,19 @@ scripts/                Repository helper scripts
 CONTRIBUTING.md         Branching, commit, and pull request guidelines
 README.md               Repository summary
 ```
+
+## Interface
+
+DynamiteDB exposes a TCP server and an interactive SQL CLI client through the `app` module.
+
+| Mode | Command | Description |
+| --- | --- | --- |
+| Stub server | `server --stub [--host 127.0.0.1] [--port 7777] [--data-dir data]` | Starts the TCP server with real module wiring across all five components. |
+| Mock server | `server --mock [--host 127.0.0.1] [--port 7777]` | Starts the legacy mock demo server. |
+| CLI client | `cli [--host 127.0.0.1] [--port 7777]` | Connects to a running server and opens the interactive `db>` SQL prompt. |
+| Driver | `driver [--suite \| --file path]` | Runs the standalone mock driver suite or a SQL script file. |
+
+In the interactive CLI (`db>`), end each SQL statement with `;`. Use `exit`, `quit`, or `:quit` to leave the session.
 
 ## Dependencies & Prerequisites
 
